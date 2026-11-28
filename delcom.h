@@ -26,6 +26,8 @@ tagged_arr delTaggedComsAndPrint(tagchar_t *str, int size, char *buf) {
   for (int i = 0; i < size; i++) {
     if (str[i].tag == TAG_KEEP) {
       buf[i] = str[i].s;
+    } else if (str[i].tag == TAG_COMM) {
+      buf[i] = ' ';
     }
   }
   static tagged_arr arr;
@@ -39,12 +41,11 @@ static inline void newlinehandler(bool *incom, bool *inlncom, bool *slash, bool 
     str[index].tag = TAG_COMM;
     *escaped = false;
     return;
-  } else if (*incom && !*closingastr) {
+  } else if (*incom) {
     str[index].tag = TAG_COMM;
-    return;
-  } else if (*closingastr) {
-    *closingastr = false;
-    str[index].tag = TAG_COMM;
+    if (*closingastr) {
+      *closingastr = false;
+    }
     return;
   } else if (*inlncom) {
     str[index].tag = TAG_COMM;
@@ -64,11 +65,12 @@ static inline void backslashhandler(bool *incom, bool *inlncom, bool *slash, boo
     return;
   } else if (*incom || *inlncom) {
     str[index].tag = TAG_COMM;
+    if (*closingastr) {
+      *closingastr = false;
+    }
     return;
   } else if (*slash && !*astr) {
     *slash = false;
-  } else if (*closingastr) {
-    *closingastr = false;
   }
   if (!*escaped) {
     str[index].tag = TAG_COMM;
@@ -85,13 +87,25 @@ static inline void charhandler(bool *incom, bool *inlncom, bool *slash, bool *as
     return;
   } else if (*incom || *inlncom) {
     str[index].tag = TAG_COMM;
+    if (*closingastr) {
+      *closingastr = false;
+    }
     return;
   } else if (*slash && !*astr) {
     *slash = false;
-  } else if (*closingastr) {
-    *closingastr = false;
-  }
+   } else if (*instr) {
+     str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+   }
   
+  if (*insinglestr) {
+    *insinglestr = false;
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
+  } else {
+    *insinglestr = true;
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
+  }
 }
 
 static inline void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
@@ -101,6 +115,23 @@ static inline void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *a
     return;
   } else if (*incom || *inlncom) {
     str[index].tag = TAG_COMM;
+    if (*closingastr) {
+      *closingastr = false;
+    }
+    return;
+  } else if (*slash && !*astr) {
+    *slash = false;
+  } else if (*insinglestr) {
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
+  }
+  if (*instr) {
+    *instr = false;
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
+  } else {
+    *instr = true;
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
     return;
   }
 }
@@ -126,7 +157,12 @@ static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool 
     *escaped = false;
     str[index].tag = TAG_COMM;
     return;
-  }  
+  } else if (*instr || *insinglestr) {
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
+  } else if (*incom || *inlncom) {
+    str[index].tag = TAG_COMM;
+  }
 }
 
 int resolvecoms(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
