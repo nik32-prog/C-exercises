@@ -114,7 +114,7 @@ int main(void) {
       curr_line++;
     }
     if (i >= SURROUND_LEN / 2 && i <= j - SURROUND_LEN / 2) {
-      update_surround(txt[i + SURROUND_LEN / 2], curr_surround);
+      update_surround(s[i + SURROUND_LEN / 2], curr_surround);
     }
     for (int j = 0; j < BRACE_TYPES; j++) {
       char currStartBrace = braces[j].start_brace;

@@ -141,7 +141,12 @@ static inline void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool 
     *escaped = false;
     str[index].tag = TAG_COMM;
     return;
-  }  
+  } else if (*slash && !*astr) {
+    *astr = true;
+    *incom = true;
+    str[index    ].tag = TAG_COMM;
+    str[index - 1].tag = TAG_COMM;
+  }
 }
 
 static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
@@ -149,7 +154,24 @@ static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *a
     *escaped = false;
     str[index].tag = TAG_COMM;
     return;
-  }  
+  } else if (*inlncom) {
+    str[index].tag = TAG_COMM;
+    return;
+  } else if (*slash) {
+    *inlncom = true;
+    str[index    ].tag = TAG_COMM;
+    str[index - 1].tag = TAG_COMM;
+    return;
+  } else if (*closingastr) {
+    *closingastr = *astr = *slash = *incom = false;
+    
+    str[index].tag = TAG_COMM;
+    return;
+  } else if (!*slash) {
+    *slash = true;
+    str[index].tag = TAG_KEEP;
+    return;
+  }
 }
 
 static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
@@ -162,6 +184,16 @@ static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool 
     return;
   } else if (*incom || *inlncom) {
     str[index].tag = TAG_COMM;
+    if (*closingastr) {
+      *closingastr = false;
+    }
+    return;
+  } else if (*slash) {
+    *slash = false;
+    return;
+  } else {
+    str[index].tag = TAG_KEEP;
+    return;
   }
 }
 
