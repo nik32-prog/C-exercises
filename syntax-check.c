@@ -6,7 +6,8 @@
 #define  STACKSIZE 1000
 #define  BRACE_TYPES  3
 
-typedef  char brace;
+
+typedef   char brace;
 
 typedef struct {
   brace  start_brace;
@@ -95,8 +96,8 @@ int main(void) {
   tagged_arr tmp_txt;
   tmp_txt = init(s, false);
   txt = tmp_txt.s;
-  if (tmp_txt.size == -1) {
-    printf("syntax error: new line inside of a string\nconsider using \\n...\n");
+  if (tmp_txt.size <= -1) {
+    printf("syntax error: new line inside of a string at line %d\nconsider using \\n...\n\nline %d:\t%s\n", (int)(-1 * tmp_txt.size), (int)(-1 * tmp_txt.size), tmp_txt.s);
     return -1;
   }
   // alr time to actually check some syntax !!!

@@ -36,29 +36,31 @@ tagged_arr delTaggedComsAndPrint(tagchar_t *str, int size, char *buf) {
   return arr;
 }
 
-static inline void newlinehandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+static inline int newlinehandler(bool *incom, bool *inlncom, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, tagchar_t *str, int index) {
   if (*escaped) {
     str[index].tag = TAG_COMM;
     *escaped = false;
-    return;
+    return 0;
   } else if (*incom) {
     str[index].tag = TAG_COMM;
     if (*closingastr) {
       *closingastr = false;
     }
-    return;
+    return 0;
   } else if (*inlncom) {
     str[index].tag = TAG_COMM;
     *inlncom = false;
-    return;
+    return 0;
+  } else if (*instr || *insinglestr) {
+    return -1;
   } else {
     str[index].tag = TAG_KEEP;
-    return;
+    return 0;
   }
-  return;
+  return 0;
 }
 
-static inline void backslashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+static inline void backslashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *escaped, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -141,6 +143,15 @@ static inline void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool 
     *escaped = false;
     str[index].tag = TAG_COMM;
     return;
+  } else if (*instr || *insinglestr) {
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
+  } else if (*inlncom) {
+    str[index].tag = TAG_COMM;
+    return;
+  } else if (*closingastr) {
+    str[index].tag = TAG_COMM;
+    return;
   } else if (*slash && !*astr) {
     *astr = true;
     *incom = true;
@@ -154,6 +165,8 @@ static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *a
     *escaped = false;
     str[index].tag = TAG_COMM;
     return;
+  } else if (*instr || *insinglestr) {
+    str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
   } else if (*inlncom) {
     str[index].tag = TAG_COMM;
     return;
@@ -174,7 +187,7 @@ static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *a
   }
 }
 
-static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -198,29 +211,33 @@ static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool 
 }
 
 int resolvecoms(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+  int retval = 0;
   switch(str[index].s) {
     case '\\':
-      backslashhandler(incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      backslashhandler(incom, inlncom, slash, astr, closingastr, escaped, str, index);
       break;
     case '\'':
-      charhandler(     incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      charhandler(incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
       break;
     case '\"':
-      quotehandler(    incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      quotehandler(incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
       break;
     case '/':
-      slashhandler(    incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      slashhandler(incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
       break;
     case '*':
-      asterikhandler(  incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      asterikhandler(incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
       break;
     case '\n':
-      newlinehandler(  incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      if (newlinehandler(incom, inlncom, closingastr, instr, escaped, insinglestr, str, index) == -1) {
+        retval = -1;
+      }
       break;
     default:
-      defaulthandler(  incom, inlncom, slash, astr, closingastr, instr, escaped, insinglestr, keep_str, str, index);
+      defaulthandler(incom, inlncom, slash, closingastr, instr, escaped, insinglestr, keep_str, str, index);
       break;
   }
+  return retval;
 }
 
 tagged_arr init(char txt[], bool keep_str) {
@@ -235,12 +252,24 @@ tagged_arr init(char txt[], bool keep_str) {
   }
   str[i].s = '\0';
   str[i].tag = TAG_END;
+  int ln_i = 0, line = 1;
+  char curr_line[1000];
+  char *prev_line;
   bool incom = false, escaped = false, isinsinglestr = false, inlncom = false, slash = false, astr = false, closingastr = false, instr = false;
   for(int j = 0; j < i; j++) {
+    curr_line[ln_i] = str[j].s;
+    if (str[j].s != '\n') {
+      ln_i++;
+    } else {
+      line++;
+      curr_line[ln_i] = '\0';
+      prev_line = curr_line;
+      ln_i = 0;
+    }
     if (resolvecoms(&incom, &inlncom, &slash, &astr, &closingastr, &instr, &escaped, &isinsinglestr, keep_str, str, j) == -1) {
       static tagged_arr retarr;
-      retarr.s = "syntax error\n";
-      retarr.size = -1;
+      retarr.s = prev_line;
+      retarr.size = -1 * line;
       return retarr;
     }
   }
