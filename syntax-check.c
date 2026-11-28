@@ -77,7 +77,8 @@ int main(void) {
   idx_t curr_ind = 0;
   /******************/
   stack_frame stack[STACKSIZE];
-  char s[BUFSIZE], c, *txt;
+  char s[BUFSIZE], *txt;
+  signed char c;
   unsigned int i = 0;
   ret_stat status;
   status.stat = "OK";
@@ -87,6 +88,14 @@ int main(void) {
   while((c = getchar()) != EOF) {
     s[i] = c;
     i++;
+    if (i >= BUFSIZE) {
+      printf("fatal error: file is larger than 100KB");
+      status.retval = -1;
+      break;
+    }
+  }
+  if (status.retval == -1) {
+    return -1;
   }
   s[i] = '\0';
   idx_t j = (idx_t)i;
@@ -103,7 +112,7 @@ int main(void) {
   // alr time to actually check some syntax !!!
   synt_error err;
   unsigned long int curr_line = 0;
-  char curr_surround[SURROUND_LEN + 1];
+  char curr_surround[SURROUND_LEN + 2];
   for(int i = 0; i < SURROUND_LEN; i++) {
     curr_surround[i] = txt[i];
   }
