@@ -176,6 +176,7 @@ static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *a
     return;
   } else if (*instr || *insinglestr) {
     str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+    return;
   } else if (*inlncom) {
     str[index].tag = TAG_COMM;
     return;
