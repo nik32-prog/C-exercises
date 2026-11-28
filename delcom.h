@@ -30,6 +30,7 @@ tagged_arr delTaggedComsAndPrint(tagchar_t *str, int size, char *buf) {
       buf[i] = ' ';
     }
   }
+  buf[size] = '\0';
   static tagged_arr arr;
   arr.size = (unsigned long int) size;
   arr.s = buf;
@@ -95,8 +96,10 @@ static inline void charhandler(bool *incom, bool *inlncom, bool *slash, bool *as
     return;
   } else if (*slash && !*astr) {
     *slash = false;
+    
    } else if (*instr) {
      str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
+     return;
    }
   
   if (*insinglestr) {
@@ -108,6 +111,7 @@ static inline void charhandler(bool *incom, bool *inlncom, bool *slash, bool *as
     str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
     return;
   }
+  return;
 }
 
 static inline void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
@@ -136,6 +140,7 @@ static inline void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *a
     str[index].tag = keep_str ? TAG_KEEP : TAG_COMM;
     return;
   }
+  return;
 }
 
 static inline void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
@@ -157,6 +162,10 @@ static inline void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool 
     *incom = true;
     str[index    ].tag = TAG_COMM;
     str[index - 1].tag = TAG_COMM;
+  } else if (*incom) {
+    *closingastr = true;
+    str[index].tag = TAG_COMM;
+    return;
   }
 }
 
@@ -170,7 +179,7 @@ static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *a
   } else if (*inlncom) {
     str[index].tag = TAG_COMM;
     return;
-  } else if (*slash) {
+  } else if (*slash && !*astr) {
     *inlncom = true;
     str[index    ].tag = TAG_COMM;
     str[index - 1].tag = TAG_COMM;
@@ -203,6 +212,7 @@ static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool 
     return;
   } else if (*slash) {
     *slash = false;
+    str[index].tag = TAG_KEEP;
     return;
   } else {
     str[index].tag = TAG_KEEP;
@@ -253,8 +263,9 @@ tagged_arr init(char txt[], bool keep_str) {
   str[i].s = '\0';
   str[i].tag = TAG_END;
   int ln_i = 0, line = 1;
-  char curr_line[1000];
-  char *prev_line;
+  static char curr_line[1000];
+  char *prev_line = curr_line;
+  curr_line[0] = '\0';
   bool incom = false, escaped = false, isinsinglestr = false, inlncom = false, slash = false, astr = false, closingastr = false, instr = false;
   for(int j = 0; j < i; j++) {
     curr_line[ln_i] = str[j].s;

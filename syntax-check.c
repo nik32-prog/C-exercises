@@ -103,10 +103,11 @@ int main(void) {
   // alr time to actually check some syntax !!!
   synt_error err;
   unsigned long int curr_line = 0;
-  char curr_surround[SURROUND_LEN];
+  char curr_surround[SURROUND_LEN + 1];
   for(int i = 0; i < SURROUND_LEN; i++) {
     curr_surround[i] = txt[i];
   }
+  curr_surround[SURROUND_LEN] = '\0';
 
   for(idx_t i = 0; i < j; i++) {
     char curr_item = txt[i];
@@ -152,6 +153,7 @@ int main(void) {
     }
   }
   if (curr_ind >= 1 && status.retval == 0) {
+    status.retval = 1;
     printf("error: unclosed brace at the end!!!\n");
     printf("fix: add \"");
     for(int i = curr_ind; i > 0; i--) {
