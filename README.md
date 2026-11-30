@@ -12,6 +12,4 @@ is valid...
 
 ## TODO:
 
-and update Makefile accordingly
-
-(also maybe test make)
+nothing!!!
