@@ -8,10 +8,9 @@ syntax-check.c took very long - didn't realize that it was meant to be something
 ```
 is valid...
 
-btw gemini had the idea for that example...
+
 
 ## TODO:
-put all function definitions in .h files into their corresponding .c files
 
 and update Makefile accordingly
 
