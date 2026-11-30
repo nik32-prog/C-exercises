@@ -1,6 +1,6 @@
 #ifndef ALLOC_HDR
 #define ALLOC_HDR 1
-#define BUFSIZE 2000000000
+#define BUFSIZE 10000000
 static char buf[BUFSIZE];
 static char *np;
 

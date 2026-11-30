@@ -1,5 +1,8 @@
+#include "alloc.h"
+static char *np = buf;
+
 char *alloc(long unsigned int n) {
-  np = buf;
+  
   if (buf + BUFSIZE - np >= n) {
     np += n;
     return np - n;

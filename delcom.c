@@ -1,3 +1,5 @@
+#include "delcom.h"
+
 tagged_arr delTaggedComsAndPrint(tagchar_t *str, int size, char *buf) {
   if (size <= 0) {
     size = MXLEN;

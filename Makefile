@@ -1,25 +1,49 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g
-CFMATH = -Wall -Wextra -g -lm
+CFLAGS = -Wall -Wextra -g -std=c2x
+
+PROGRAMS = \
+	alloctest \
+	cat2 \
+	cntlines \
+	cntspaces \
+	cnttypes \
+	cntwords \
+	countsym \
+	delcomtest \
+	detab \
+	entab \
+	fahrtocels \
+	getlngstln \
+	helloworld \
+	outln80 \
+	point_in_triangle_test \
+	syntax-check \
+	thread-test
+
+.PHONY: all clean
+
+all: $(PROGRAMS)
 
 syntax-check: syntax-check.c delcom.c splice.c delcom.h splice.h
-	$(CC) $(CFLAGS) syntax-check.c delcom.c splice.c -o syntax-check
+	$(CC) $(CFLAGS) syntax-check.c delcom.c splice.c -o $@
 
-alloctest: alloctest.c alloc.h alloc.c
-	$(CC) $(CFLAGS) alloctest.c alloc.h alloc.c -o alloctest
+alloctest: alloctest.c alloc.c alloc.h
+	$(CC) $(CFLAGS) alloctest.c alloc.c -o $@
 
-cat2: cat2.c
-	$(CC) $(CFLAGS) cat2.c -o cat2
+detab: detab.c splice.c splice.h
+	$(CC) $(CFLAGS) detab.c splice.c -o $@
 
-cntlines: cntlines.c
-	$(CC) $(CFLAGS) cntlines.c -o cntlines
-
-cntspaces: cntspaces.c
-	$(CC) $(CFLAGS) cntspaces.c -o cntspaces
+entab: entab.c splice.c splice.h
+	$(CC) $(CFLAGS) entab.c splice.c -o $@
 
 point_in_triangle_test: point_in_triangle_test.c
-	$(CC) $(CFMATH) point_in_triangle_test.c -o point_in_triangle_test
+	$(CC) $(CFLAGS) $< -lm -o $@
+
+thread-test: thread-test.c splice.h
+	$(CC) $(CFLAGS) $< -pthread -lm -o $@
+
+%: %.c
+	$(CC) $(CFLAGS) $< -o $@
 
 clean:
-	rm -f syntax-check alloctest cat2 cntlines point_in_triangle_test
-	
+	rm -f $(PROGRAMS)

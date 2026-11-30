@@ -1,3 +1,5 @@
+#include "splice.h"
+
 void wipe(void *array, int size) {
   for (int i = 0; i < size; i++) {
     *((long long int *)array + i) = 0;

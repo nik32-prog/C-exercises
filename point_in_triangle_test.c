@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <time.h>
-#define POINTS_TO_SIMULATE 100000000
+#define POINTS_TO_SIMULATE 10000000
 #define PNT_RANGE          1000
 
 

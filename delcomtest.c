@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdbool.h>
 #define TAG_KEEP 'k'
 #define TAG_END  'e'
 #define TAG_NONE 'n'
