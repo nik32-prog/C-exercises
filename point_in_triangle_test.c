@@ -2,8 +2,8 @@
 #include <stdlib.h>
 #include <math.h>
 #include <time.h>
-#define POINTS_TO_SIMULATE 1000000
-#define PNT_RANGE          20
+#define POINTS_TO_SIMULATE 100000000
+#define PNT_RANGE          1000
 
 
 typedef struct {
@@ -16,6 +16,43 @@ typedef struct {
   vec2 p2;
   vec2 p3;
 } tri;
+
+typedef struct {
+  vec2 tl;
+  vec2 br;
+} aabb;
+
+aabb getAABB(tri t) {
+  aabb retval;
+  retval.tl = retval.br = t.p1;
+  if (t.p2.x > retval.br.x) {
+    retval.br.x = t.p2.x;
+  } else if (t.p2.x < retval.tl.x) {
+    retval.tl.x = t.p2.x;
+  }
+  if (t.p2.y < retval.br.y) {
+    retval.br.y = t.p2.y;
+  } else if (t.p2.y > retval.tl.y) {
+    retval.tl.y = t.p2.y;
+  }
+
+  
+  if (t.p3.x > retval.br.x) {
+    retval.br.x = t.p3.x;
+  } else if (t.p3.x < retval.tl.x) {
+    retval.tl.x = t.p3.x;
+  }
+  if (t.p3.y < retval.br.y) {
+    retval.br.y = t.p3.y;
+  } else if (t.p3.y > retval.tl.y) {
+    retval.tl.y = t.p3.y;
+  }
+  return retval;
+}
+
+static inline bool checkAABB(aabb a, vec2 v) {
+  return v.x > a.tl.x && v.x < a.br.x && v.y > a.br.y && v.y < a.tl.y;
+}
 
 vec2 getRandPnt(void) {
   vec2 tmp;
@@ -47,14 +84,19 @@ int main(void) {
   our_tri.p1 = getRandPnt();
   our_tri.p2 = getRandPnt();
   our_tri.p3 = getRandPnt();
+  aabb tri_aabb = getAABB(our_tri);
   vec2 pnt;
   for(unsigned long int i = 0; i < POINTS_TO_SIMULATE; i++) {
     pnt = getRandPnt();
-    if(checkPointInTri(pnt, our_tri)) {
-      // printf("point (%d, %d) is inside the triangle...\n", pnt.x, pnt.y);
-      inside++;
+    if (checkAABB(tri_aabb, pnt)) {
+      if(checkPointInTri(pnt, our_tri)) {
+        // printf("point (%d, %d) is inside the triangle...\n", pnt.x, pnt.y);
+        inside++;
+      } else {
+        // printf("point (%d, %d) is outside the triangle...\n", pnt.x, pnt.y);
+        outside++;
+      }
     } else {
-      // printf("point (%d, %d) is outside the triangle...\n", pnt.x, pnt.y);
       outside++;
     }
   }

@@ -11,8 +11,15 @@ void main() {
         break;
       case '\b':
         printf("\\b");
+        break;
       case '\\':
         printf("\\\\");
+        break;
+      default:
+        putchar(tmp);
+        break;
     }
+    
+    tmp = getchar();
   }
 }

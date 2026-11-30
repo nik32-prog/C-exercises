@@ -1,5 +1,0 @@
-In file included from syntax-check.c:3:
-splice.h: In function ‘splice’:
-splice.h:55:34: error: lvalue required as left operand of assignment
-   55 |   ((long long int *)str + index) = *((long long int *)item);
-      |                                  ^
