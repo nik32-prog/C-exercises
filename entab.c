@@ -54,7 +54,7 @@ int main() {
         return -1;
       }
     }
-    if (splice(buf, MXLEN, 0, indicies[_j], '\t') == -1) {
+    if (splice(buf, MXLEN, 0, indicies[_j], "\t") == -1) {
       printf("exiting due to fatal error... \n");
       return -1;
     }

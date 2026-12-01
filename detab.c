@@ -30,7 +30,7 @@ void main() {
   for (i = 0; i < j; i++) {
     del(txt, MXLEN, 0, indicies[i]);
     for (int _i = 0; _i < 4; _i++) {
-      splice(txt, MXLEN, 0, indicies[i], ' ');
+      splice(txt, MXLEN, 0, indicies[i], " ");
     }
     for (int _i = 0; _i < j - i; _i++) {
       indicies[_i] += 3;

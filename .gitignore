@@ -1,3 +1,5 @@
-.out/**
-test
-a.out
+*
+!*.c
+!*.h
+!Makefile
+!.gitignore
