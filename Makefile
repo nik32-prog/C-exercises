@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -g -std=c2x
+CFLAGS = -Wall -g -std=c2x
 
 PROGRAMS = \
 	alloctest \
@@ -18,7 +18,9 @@ PROGRAMS = \
 	outln80 \
 	point_in_triangle_test \
 	syntax-check \
-	thread-test
+	thread-test \
+	exercize2.2 \
+	htoi
 
 .PHONY: all clean
 
