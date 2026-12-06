@@ -24,7 +24,8 @@ PROGRAMS = \
 	pi_estimate \
 	integral_estimate \
 	squeeze \
-	any
+	any \
+	setbits
 
 .PHONY: all clean
 
