@@ -8,9 +8,10 @@ float fahrtocels(float fahr) {
   return cels;
 }
 
-void main() {
+int main() {
   printf("farenheit\tcelsius\n");
   for (float fahr = LOW; fahr <= HIGH; fahr += STEP) {
     printf("%3.2f\t\t%3.2f\n", fahr, fahrtocels(fahr));
   }
+  return 0;
 }

@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-void main() {
+int main() {
   int tmp;
   tmp = getchar();
 
@@ -22,4 +22,5 @@ void main() {
     
     tmp = getchar();
   }
+  return 0;
 }

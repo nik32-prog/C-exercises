@@ -3,7 +3,7 @@
 #define NUM_SPACES 4
 #define MXLEN 10000
 
-void main() {
+int main() {
   char txt[MXLEN];
   int tmp, i;
   i = 0;
@@ -13,7 +13,7 @@ void main() {
       i++;
     } else {
       printf("function main() in detab.c:\n\ttext is too long...\n\tterminating\n");
-      return;
+      return -1;
     }
   }
   int indicies[MXLEN];
@@ -40,4 +40,5 @@ void main() {
     putchar(txt[i]);
   }
   putchar('\n');
+  return 0;
 }

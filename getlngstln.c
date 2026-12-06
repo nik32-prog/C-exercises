@@ -31,7 +31,7 @@ void cp(char to[], char from[]) {
   return;
 }
 
-void main() {
+int main() {
   int strlenrn;
   int mxlensf;
   char ln[MXLEN];
@@ -47,5 +47,5 @@ void main() {
   if (mxlensf > 0) {
     printf("longest line:\n%s\n", longest);
   }
-  return;
+  return 0;
 }

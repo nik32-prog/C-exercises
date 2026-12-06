@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -g -std=c2x
+CFLAGS = -Wall -Wextra -g -std=c2x
 
 PROGRAMS = \
 	alloctest \

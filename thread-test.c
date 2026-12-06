@@ -6,15 +6,19 @@
 #include <unistd.h>
 #include <pthread.h>
 #include "splice.h"
+
+double glob;
+
 void *calconnewthread(void *) {
   srand(time(NULL));
   while(1) {
     double d = sqrt(rand());
+    glob = d;
   }
   return NULL;
 }
 
-void main(int argc, char *argv[]) {
+int main(int argc, char *argv[]) {
   int threadnum;
   int SLEEPTIME = 10;
   if (argc == 1) {
@@ -27,7 +31,7 @@ void main(int argc, char *argv[]) {
       switch (opt) {
         case 'h':
           printf("usage: %s [-h] [-c number of threads to be involved in stress testing] [-s time in seconds (default is 10)]\n", argv[0]);
-          return;
+          return 0;
         case 'c':
           threadnum = atoi(optarg);
           break;
@@ -43,7 +47,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t1...\n");
     if (pthread_create(&t1, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t1.\n");
-      return;
+      return -1;
     }
     printf("info: started thread t1 successfully with an id of %ld.\n", t1);
   }
@@ -52,7 +56,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t2...\n");
     if (pthread_create(&t2, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t2.");
-      return;
+      return -1;
     }
     printf("info: started thread t2 successfully with an id of %ld.\n", t2);
   }
@@ -61,7 +65,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t3...\n");
     if (pthread_create(&t3, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t3.");
-      return;
+      return -1;
     }
     printf("info: started thread t3 successfully with an id of %ld.\n", t3);
   }
@@ -70,7 +74,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t4...\n");
     if (pthread_create(&t4, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t4.");
-      return;
+      return -1;
     }
     printf("info: started thread t4 successfully with an id of %ld.\n", t4);
   }
@@ -79,7 +83,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t5...\n");
     if (pthread_create(&t5, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t5.");
-      return;
+      return -1;
     }
     printf("info: started thread t5 successfully with an id of %ld.\n", t5);
   }
@@ -88,7 +92,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t6...\n");
     if (pthread_create(&t6, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t6.");
-      return;
+      return -1;
     }
     printf("info: started thread t6 successfully with an id of %ld.\n", t6);
   }
@@ -97,7 +101,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t7...\n");
     if (pthread_create(&t7, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t7.");
-      return;
+      return -1;
     }
     printf("info: started thread t7 successfully with an id of %ld.\n", t7);
   }
@@ -106,7 +110,7 @@ void main(int argc, char *argv[]) {
     printf("info: starting thread t8...\n");
     if (pthread_create(&t8, NULL, calconnewthread, NULL) != 0) {
       perror("failed to create thread t8.");
-      return;
+      return -1;
     }
     printf("info: started thread t8 successfully with an id of %ld.\n", t8);
   }
@@ -114,5 +118,5 @@ void main(int argc, char *argv[]) {
   printf("info: no more threads to create...\ninfo: sleeping for %d seconds...\n", SLEEPTIME);
     
   sleep(SLEEPTIME);
-  return;
+  return 0;
 }

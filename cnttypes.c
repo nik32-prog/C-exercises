@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-void main() {
-  int num, tmp, i, white, other;
+int main() {
+  int tmp, i, white, other;
   int digits[10];
 
   white = other = 0;
@@ -22,5 +22,6 @@ void main() {
     printf("%d's:\t%d\n", i, digits[i]);
   }
   printf("whitespaces:\t%d\n", white);
-  printf("other characters:\t%d\n", other);  
+  printf("other characters:\t%d\n", other);
+  return 0;  
 }

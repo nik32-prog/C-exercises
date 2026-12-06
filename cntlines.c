@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-void main() {
+int main() {
   int lines, tmp;
   lines = 0;
   while ((tmp = getchar()) != EOF) {
@@ -11,4 +11,5 @@ void main() {
   printf("lines:\n%d\n", lines);
   /* just to find out what EOF is...  */
   printf("EOF is %d\n", tmp);
+  return 0;
 }

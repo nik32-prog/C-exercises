@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "alloc.h"
 
-void main() {
+int main() {
   char *p1, *p2, *p3, *p4, *p5;
   p1 = alloc(1024);
   p1 = "skibidi toilet\n";
@@ -27,4 +27,5 @@ void main() {
   afree(p2);
   printf("%s\n", p1);
   afree(p1);
+  return 0;
 }

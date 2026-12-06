@@ -24,16 +24,16 @@ static inline vec2 getRandPnt(void) {
   return tmp;
 }
 
-static inline double thread_func() {
+double thread_func() {
   unsigned long int inside = 0;
   for(unsigned long int i = 0; i < POINTS_PER_THREAD; i++) {
-    static vec2 pnt = getRandPnt();
-    static double dist = get_dist(pnt);
+    vec2 pnt = getRandPnt();
+    double dist = get_dist(pnt);
     if (dist < 1) {
       inside++;
     }
   }
-  return (double)inside * 4 / (double)POINTS;
+  return (double)inside * 4 / (double)POINTS_PER_THREAD;
 }
 
 int main(void) {
@@ -43,6 +43,6 @@ int main(void) {
   // for (int i = 0; i < THREADS; i++) {
   //   pthread_create((t + i), NULL, thread_func, NULL);
   // }
-  printf("pi estimate: %Lf\n", estimated_pi);
+  printf("pi estimate: %f\n", estimated_pi);
   return 0;
 }

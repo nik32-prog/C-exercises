@@ -19,7 +19,7 @@ tagged_arr delTaggedComsAndPrint(tagchar_t *str, int size, char *buf) {
   return arr;
 }
 
-static inline int newlinehandler(bool *incom, bool *inlncom, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, tagchar_t *str, int index) {
+int newlinehandler(bool *incom, bool *inlncom, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, tagchar_t *str, int index) {
   if (*escaped) {
     str[index].tag = TAG_COMM;
     *escaped = false;
@@ -43,7 +43,7 @@ static inline int newlinehandler(bool *incom, bool *inlncom, bool *closingastr, 
   return 0;
 }
 
-static inline void backslashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *escaped, tagchar_t *str, int index) {
+void backslashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *escaped, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -65,7 +65,7 @@ static inline void backslashhandler(bool *incom, bool *inlncom, bool *slash, boo
   return;
 }
 
-static inline void charhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+void charhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -96,7 +96,7 @@ static inline void charhandler(bool *incom, bool *inlncom, bool *slash, bool *as
   return;
 }
 
-static inline void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -125,7 +125,7 @@ static inline void quotehandler(bool *incom, bool *inlncom, bool *slash, bool *a
   return;
 }
 
-static inline void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -151,7 +151,7 @@ static inline void asterikhandler(bool *incom, bool *inlncom, bool *slash, bool 
   }
 }
 
-static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *astr, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;
@@ -179,7 +179,7 @@ static inline void slashhandler(bool *incom, bool *inlncom, bool *slash, bool *a
   }
 }
 
-static inline void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
+void defaulthandler(bool *incom, bool *inlncom, bool *slash, bool *closingastr, bool *instr, bool *escaped, bool *insinglestr, bool keep_str, tagchar_t *str, int index) {
   if (*escaped) {
     *escaped = false;
     str[index].tag = TAG_COMM;

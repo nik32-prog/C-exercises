@@ -15,7 +15,7 @@ void clear(char ln[], int size) {
   }
 }
 
-void main() {
+int main() {
   char ln[MXLN];
   char tmp;
   int chars = 0;
@@ -36,4 +36,5 @@ void main() {
     }
     tmp = getchar();
   }
+  return 0;
 }
