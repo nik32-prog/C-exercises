@@ -23,7 +23,8 @@ PROGRAMS = \
 	htoi \
 	pi_estimate \
 	integral_estimate \
-	squeeze
+	squeeze \
+	any
 
 .PHONY: all clean
 
