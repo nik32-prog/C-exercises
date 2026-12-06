@@ -20,11 +20,16 @@ PROGRAMS = \
 	syntax-check \
 	thread-test \
 	exercize2.2 \
-	htoi
+	htoi \
+	pi_estimate \
+	integral_estimate
 
 .PHONY: all clean
 
 all: $(PROGRAMS)
+
+pi_estimate: pi_estimate.c
+	$(CC) $(CFLAGS) $< -lm -o $@
 
 syntax-check: syntax-check.c delcom.c splice.c delcom.h splice.h
 	$(CC) $(CFLAGS) syntax-check.c delcom.c splice.c -o $@
