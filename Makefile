@@ -22,7 +22,8 @@ PROGRAMS = \
 	exercize2.2 \
 	htoi \
 	pi_estimate \
-	integral_estimate
+	integral_estimate \
+	squeeze
 
 .PHONY: all clean
 

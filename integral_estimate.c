@@ -4,6 +4,7 @@
 #define POINTS 10000000
 #define START_X -3
 #define END_X    6
+#define POWER    3
 
 typedef struct {
   double x;
@@ -20,9 +21,17 @@ static inline vec2 getRandPnt(void) {
   return tmp;
 }
 
+static inline double power(double x, int power) {
+  double tmp = 1;
+  for(int i = 1; i < power; i++) {
+    tmp *= x;
+  }
+  return tmp;
+}
+
 // we need the below, so it will return true when below, and false when above (and true on the line)
 static inline bool above_below(vec2 p) {
-  if (p.y <= p.x * p.x * p.x) {
+  if (p.y <= power(p.x, POWER)) {
     return true;
   } else {
     return false;
